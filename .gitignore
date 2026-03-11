@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Windows
+desktop.ini
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+
+# Claude
+.claude/

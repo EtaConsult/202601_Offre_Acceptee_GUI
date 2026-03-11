@@ -1,0 +1,123 @@
+PROMPT - Application "Offre Acceptee" - Eta Consult Sarl
+=======================================================
+
+Cree une application web Python (Flask) pour automatiser le workflow
+"Offre Acceptee" d'un bureau d'ingenierie en physique du batiment.
+
+L'application se lance automatiquement au demarrage de Windows via un
+VBScript cache (start_server_hidden.vbs) qui execute "python app.py"
+sans fenetre console. Le serveur Flask tourne sur http://127.0.0.1:5000
+et ouvre Chrome automatiquement. Un domaine local optionnel
+(offre-acceptee-bexio.local) peut etre configure via le fichier hosts.
+
+
+INTERFACE WEB (index.html)
+--------------------------
+Page HTML unique avec design moderne :
+- Gradient violet en fond, carte blanche arrondie
+- Champ de saisie pour le numero d'offre Bexio
+- Barre de progression avec indicateur de statut (Pret/En cours/Termine/Erreur)
+- Console de logs dark theme (fond noir, texte couleur par niveau)
+- Boutons "Ouvrir le dossier cree" et "Voir fiche RegBL"
+- Polling toutes les 500ms pour mettre a jour progression et logs
+
+
+WORKFLOW (etapes executees en sequence)
+---------------------------------------
+
+1. RECUPERATION OFFRE BEXIO
+   - API GET /2.0/kb_offer/{id} avec Bearer token
+   - Extrait : titre, document_nr, montant total
+
+2. PARSING DU TITRE
+   - Format attendu : "Type - Rue n, NPA, Localite"
+   - Exemple : "CECB - Rue du Lac 15, 1000, Lausanne"
+   - Extrait : type_projet, rue, npa, localite
+
+3. VERIFICATION DOUBLON DOSSIER
+   - Cherche dans DOSSIERS_ACTIFS si un dossier *_Rue_Localite existe deja
+   - Si oui : annule le workflow
+
+4. VERIFICATION DOUBLON NOTION
+   - Interroge la base Notion pour verifier si une page avec ce nom existe
+   - Si oui : annule le workflow
+
+5. CREATION STRUCTURE DE DOSSIERS
+   - Dossier principal : YYYYMM_Rue_Localite (dans DOSSIERS_ACTIFS)
+   - Sous-dossiers :
+     * Offres
+     * 1. Admin
+       - 11. Offre
+       - 12. Facture
+       - 13. Demande de subventions
+     * 2. Documents du MO
+       - 21. Plans
+       - 22. Consommations
+       - 24. CECB existant
+     * 3. CAO
+     * 4. Lesosai
+       - 41. Bilan thermique
+       - 42. Rapport norme
+     * 5. Rapport
+       - 51. Documents de travail
+       - 52. SRE
+       - 53. Annexes
+       - 54. CECB
+       - 55. CECB Plus
+       - 56. Conseil incitatif
+     * 6. Photos_YYYYMMDD (date du jour)
+
+6. COPIE DES TEMPLATES
+   - Depuis le dossier MODELE, copie et renomme :
+     * Rue n_Localite.3dm -> Rue_Localite.3dm (dans 3. CAO)
+     * Rue n_Localite.gh  -> Rue_Localite.gh  (dans 3. CAO)
+     * Rue n_Localite.bld -> Rue_Localite.bld (dans 4. Lesosai)
+
+7. TELECHARGEMENT PDF DE L'OFFRE
+   - Demander a l'utilisateur s'il souhaite telecharger le PDF (par defaut : Non)
+   - Si oui : API GET /2.0/kb_offer/{id}/pdf (retourne base64)
+   - Sauvegarde dans 1. Admin/11. Offre/ avec le prefixe "of" en minuscule
+     (ex: OF-00123 devient of-00123.pdf)
+
+8. GEOLOCALISATION
+   - Recherche coordonnees LV95 via api3.geo.admin.ch/SearchServer
+   - Recherche donnees RegBL via api3.geo.admin.ch/MapServer/identify
+   - Affiche EGID, annee de construction
+
+9. CREATION PAGE NOTION
+   - API POST /v1/pages dans la base de donnees configuree
+   - Proprietes : Nom (rue + localite), Type, Localisation, Offre (montant),
+     Dessinateur (statut "Pas commence")
+
+
+CONFIGURATION (.env)
+--------------------
+BEXIO_TOKEN=...
+NOTION_TOKEN=...
+NOTION_DATABASE_ID=...
+DOSSIERS_ACTIFS=chemin/vers/dossiers/actifs
+DOSSIER_MODELES=chemin/vers/modeles
+
+
+FICHIERS DU PROJET
+-------------------
+app.py                  - Backend Flask (version active, lancee dans Chrome)
+main.py                 - Version alternative Tkinter (standalone)
+index.html              - Interface web
+.env                    - Configuration (tokens, chemins)
+requirements.txt        - Dependances : requests, python-dotenv, flask, flask-cors
+MODELE/                 - Templates (.3dm, .gh, .bld)
+installer.bat           - Installation des dependances pip
+lancer.bat              - Lancement manuel du serveur Flask
+ouvrir_app.bat          - Ouvre Chrome sur localhost:5000
+start_server_hidden.vbs - Lance le serveur sans fenetre (pour demarrage auto Windows)
+configurer_domaine.bat  - Configure le domaine local (droits admin requis)
+
+
+LANCEMENT AUTOMATIQUE AU DEMARRAGE DE WINDOWS
+----------------------------------------------
+Le fichier start_server_hidden.vbs lance "python app.py" sans fenetre
+console visible. Pour activer le demarrage automatique, placer un
+raccourci vers ce VBScript dans le dossier de demarrage Windows
+(shell:startup). Le serveur Flask demarre en arriere-plan et
+l'application est accessible dans Chrome a http://127.0.0.1:5000.

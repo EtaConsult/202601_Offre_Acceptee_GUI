@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offre Bexio acceptée - Êta Consult Sàrl</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .input-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .input-section h2 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .input-group label {
+            font-weight: 500;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #219a52;
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-regbl {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-regbl:hover {
+            background: #2980b9;
+        }
+
+        .btn-regbl:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-section {
+            margin-bottom: 25px;
+        }
+
+        .progress-section h2 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-container {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .log-section h2 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .log-container {
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 20px;
+            height: 350px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+        }
+
+        .log-entry {
+            margin-bottom: 4px;
+            line-height: 1.5;
+        }
+
+        .log-time {
+            color: #888;
+            margin-right: 10px;
+        }
+
+        .log-info { color: #d4d4d4; }
+        .log-success { color: #4ec9b0; }
+        .log-warning { color: #dcdcaa; }
+        .log-error { color: #f14c4c; }
+        .log-header { color: #569cd6; font-weight: bold; }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-idle {
+            background: #e8e8e8;
+            color: #666;
+        }
+
+        .status-running {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .status-idle .status-dot { background: #999; }
+        .status-running .status-dot { background: #ffc107; animation: pulse 1s infinite; }
+        .status-completed .status-dot { background: #28a745; }
+        .status-error .status-dot { background: #dc3545; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            opacity: 0.8;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>Offre Bexio acceptée</h1>
+                <p>Êta Consult Sàrl</p>
+            </div>
+
+            <div class="content">
+                <!-- Section saisie -->
+                <div class="input-section">
+                    <h2>Offre Bexio</h2>
+                    <div class="input-group">
+                        <label for="numero">Numéro d'offre:</label>
+                        <input type="text" id="numero" placeholder="Ex: 123" autofocus>
+                        <button class="btn btn-primary" id="btnLancer" onclick="lancerWorkflow()">
+                            Lancer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Section progression -->
+                <div class="progress-section">
+                    <h2>Progression</h2>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progressText">En attente...</span>
+                        <span id="statusIndicator" class="status-indicator status-idle" style="margin-left: 15px;">
+                            <span class="status-dot"></span>
+                            <span id="statusText">Prêt</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Section log -->
+                <div class="log-section">
+                    <h2>Journal</h2>
+                    <div class="log-container" id="logContainer">
+                        <div class="log-entry log-info">
+                            <span class="log-time">[--:--:--]</span>
+                            En attente du lancement...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="actions">
+                    <button class="btn btn-secondary" id="btnOuvrir" onclick="ouvrirDossier()" disabled>
+                        Ouvrir le dossier créé
+                    </button>
+                    <button class="btn btn-regbl" id="btnRegbl" onclick="ouvrirRegbl()" disabled>
+                        Voir fiche RegBL
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Êta Consult Sàrl © 2025
+        </div>
+    </div>
+
+    <script>
+        let polling = null;
+        let lastLogCount = 0;
+        let currentEgid = null;
+        let pdfDialogShown = false;
+
+        // Lancer le workflow
+        async function lancerWorkflow() {
+            const numero = document.getElementById('numero').value.trim();
+
+            if (!numero) {
+                alert('Veuillez entrer un numéro d\'offre.');
+                return;
+            }
+
+            // Désactiver les boutons
+            document.getElementById('btnLancer').disabled = true;
+            document.getElementById('btnOuvrir').disabled = true;
+            document.getElementById('btnRegbl').disabled = true;
+            currentEgid = null;
+
+            // Effacer les logs précédents
+            await fetch('/api/clear');
+            document.getElementById('logContainer').innerHTML = '';
+            lastLogCount = 0;
+            pdfDialogShown = false;
+
+            // Lancer le workflow
+            try {
+                const response = await fetch('/api/lancer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ numero_offre: numero })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    alert('Erreur: ' + data.error);
+                    document.getElementById('btnLancer').disabled = false;
+                    return;
+                }
+
+                // Démarrer le polling
+                startPolling();
+
+            } catch (error) {
+                alert('Erreur de connexion: ' + error);
+                document.getElementById('btnLancer').disabled = false;
+            }
+        }
+
+        // Polling pour les mises à jour
+        function startPolling() {
+            if (polling) clearInterval(polling);
+
+            polling = setInterval(async () => {
+                try {
+                    const response = await fetch('/api/status');
+                    const data = await response.json();
+
+                    // Mettre à jour la progression
+                    document.getElementById('progressBar').style.width = data.progress + '%';
+                    document.getElementById('progressText').textContent = data.progress + '%';
+
+                    // Mettre à jour le statut
+                    updateStatus(data.status);
+
+                    // Ajouter les nouveaux logs
+                    if (data.logs.length > lastLogCount) {
+                        const newLogs = data.logs.slice(lastLogCount);
+                        newLogs.forEach(log => addLogEntry(log));
+                        lastLogCount = data.logs.length;
+                    }
+
+                    // Dialogue de confirmation PDF
+                    if (data.pdf_confirm_pending && !pdfDialogShown) {
+                        pdfDialogShown = true;
+                        const download = confirm('Voulez-vous télécharger le PDF de l\'offre depuis Bexio?');
+                        fetch('/api/confirm-pdf', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ download: download })
+                        });
+                    }
+                    if (!data.pdf_confirm_pending) {
+                        pdfDialogShown = false;
+                    }
+
+                    // Stocker l'EGID si disponible
+                    if (data.egid) {
+                        currentEgid = data.egid;
+                    }
+
+                    // Arrêter le polling si terminé
+                    if (data.status === 'completed' || data.status === 'error') {
+                        clearInterval(polling);
+                        polling = null;
+                        document.getElementById('btnLancer').disabled = false;
+
+                        if (data.dossier) {
+                            document.getElementById('btnOuvrir').disabled = false;
+                        }
+
+                        if (currentEgid) {
+                            document.getElementById('btnRegbl').disabled = false;
+                        }
+                    }
+
+                } catch (error) {
+                    console.error('Erreur polling:', error);
+                }
+            }, 500);
+        }
+
+        // Mettre à jour l'indicateur de statut
+        function updateStatus(status) {
+            const indicator = document.getElementById('statusIndicator');
+            const text = document.getElementById('statusText');
+
+            indicator.className = 'status-indicator';
+
+            switch (status) {
+                case 'idle':
+                    indicator.classList.add('status-idle');
+                    text.textContent = 'Prêt';
+                    break;
+                case 'running':
+                    indicator.classList.add('status-running');
+                    text.textContent = 'En cours...';
+                    break;
+                case 'completed':
+                    indicator.classList.add('status-completed');
+                    text.textContent = 'Terminé';
+                    break;
+                case 'error':
+                    indicator.classList.add('status-error');
+                    text.textContent = 'Erreur';
+                    break;
+            }
+        }
+
+        // Ajouter une entrée de log
+        function addLogEntry(log) {
+            const container = document.getElementById('logContainer');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry log-' + log.level;
+            entry.innerHTML = `<span class="log-time">[${log.time}]</span>${escapeHtml(log.message)}`;
+            container.appendChild(entry);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Échapper le HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Ouvrir le dossier
+        async function ouvrirDossier() {
+            try {
+                await fetch('/api/ouvrir-dossier');
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Ouvrir la fiche RegBL
+        function ouvrirRegbl() {
+            if (currentEgid) {
+                window.open(`https://api3.geo.admin.ch/rest/services/ech/MapServer/ch.bfs.gebaeude_wohnungs_register/${currentEgid}_0/extendedHtmlPopup?lang=fr`, '_blank');
+            }
+        }
+
+        // Permettre de lancer avec Entrée
+        document.getElementById('numero').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                lancerWorkflow();
+            }
+        });
+    </script>
+</body>
+</html>
