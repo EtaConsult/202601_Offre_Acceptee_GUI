@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Offre Bexio acceptée - Êta Consult Sàrl</title>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,273 +13,335 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #F8FAFC;
             min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .card {
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-
-        .header h1 {
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-
-        .header p {
-            opacity: 0.8;
+            padding: 0;
+            color: #334155;
             font-size: 14px;
         }
 
-        .content {
-            padding: 30px;
+        /* ── Navigation header ── */
+        .nav-header {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
-        .input-section {
-            background: #f8f9fa;
+        .nav-header h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-header .brand {
+            font-size: 13px;
+            opacity: 0.6;
+            font-weight: 400;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+
+        /* ── Card ── */
+        .card {
+            background: #FFFFFF;
             border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 25px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            overflow: hidden;
         }
 
-        .input-section h2 {
-            font-size: 16px;
-            color: #2c3e50;
-            margin-bottom: 15px;
+        /* ── Content ── */
+        .content {
+            padding: 28px;
+        }
+
+        /* ── Section titles ── */
+        .input-section h2,
+        .progress-section h2,
+        .log-section h2 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1E293B;
+            margin-bottom: 14px;
+            letter-spacing: -0.01em;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #10B981;
+            display: inline-block;
+        }
+
+        /* ── Input section ── */
+        .input-section {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 24px;
         }
 
         .input-group {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             align-items: center;
         }
 
         .input-group label {
             font-weight: 500;
-            color: #555;
+            color: #475569;
             white-space: nowrap;
+            font-size: 14px;
         }
 
         .input-group input {
             flex: 1;
-            padding: 12px 16px;
-            border: 2px solid #e0e0e0;
+            padding: 10px 14px;
+            border: 1px solid #CBD5E1;
             border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.3s;
+            font-size: 14px;
+            font-family: 'Urbanist', sans-serif;
+            transition: all 0.2s ease;
+            color: #334155;
         }
 
         .input-group input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            border-color: #10B981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
         }
 
+        .input-group input::placeholder {
+            color: #94A3B8;
+        }
+
+        /* ── Buttons ── */
         .btn {
-            padding: 12px 30px;
+            padding: 10px 24px;
             border: none;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 600;
+            font-family: 'Urbanist', sans-serif;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.2s ease;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #059669, #10B981);
             color: white;
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
         }
 
         .btn-primary:disabled {
-            opacity: 0.6;
+            opacity: 0.5;
             cursor: not-allowed;
             transform: none;
+            box-shadow: none;
         }
 
         .btn-secondary {
-            background: #27ae60;
+            background: #10B981;
             color: white;
         }
 
         .btn-secondary:hover {
-            background: #219a52;
+            background: #059669;
+            transform: translateY(-1px);
         }
 
         .btn-secondary:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
+            transform: none;
         }
 
         .btn-regbl {
-            background: #3498db;
+            background: #3B82F6;
             color: white;
         }
 
         .btn-regbl:hover {
-            background: #2980b9;
+            background: #2563EB;
+            transform: translateY(-1px);
         }
 
         .btn-regbl:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
+            transform: none;
         }
 
+        /* ── Progress ── */
         .progress-section {
-            margin-bottom: 25px;
-        }
-
-        .progress-section h2 {
-            font-size: 16px;
-            color: #2c3e50;
-            margin-bottom: 15px;
+            margin-bottom: 24px;
         }
 
         .progress-bar-container {
-            background: #e0e0e0;
-            border-radius: 10px;
-            height: 20px;
+            background: #E2E8F0;
+            border-radius: 8px;
+            height: 14px;
             overflow: hidden;
             margin-bottom: 10px;
         }
 
         .progress-bar {
             height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 10px;
+            background: linear-gradient(135deg, #059669, #10B981);
+            border-radius: 8px;
             transition: width 0.3s ease;
             width: 0%;
         }
 
         .progress-text {
             text-align: center;
-            color: #666;
-            font-size: 14px;
+            color: #64748B;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
         }
 
-        .log-section h2 {
-            font-size: 16px;
-            color: #2c3e50;
-            margin-bottom: 15px;
+        /* ── Log ── */
+        .log-section {
+            margin-bottom: 4px;
         }
 
         .log-container {
-            background: #1e1e1e;
-            border-radius: 12px;
-            padding: 20px;
-            height: 350px;
+            background: #0F172A;
+            border-radius: 10px;
+            padding: 18px;
+            height: 320px;
             overflow-y: auto;
-            font-family: 'Consolas', 'Monaco', monospace;
-            font-size: 13px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 12.5px;
+        }
+
+        .log-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .log-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .log-container::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
         }
 
         .log-entry {
-            margin-bottom: 4px;
-            line-height: 1.5;
+            margin-bottom: 3px;
+            line-height: 1.6;
         }
 
         .log-time {
-            color: #888;
+            color: #64748B;
             margin-right: 10px;
         }
 
-        .log-info { color: #d4d4d4; }
-        .log-success { color: #4ec9b0; }
-        .log-warning { color: #dcdcaa; }
-        .log-error { color: #f14c4c; }
-        .log-header { color: #569cd6; font-weight: bold; }
+        .log-info { color: #CBD5E1; }
+        .log-success { color: #34D399; }
+        .log-warning { color: #FBBF24; }
+        .log-error { color: #F87171; }
+        .log-header { color: #60A5FA; font-weight: bold; }
 
+        /* ── Actions ── */
         .actions {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             margin-top: 20px;
             justify-content: center;
         }
 
+        /* ── Status indicator ── */
         .status-indicator {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 13px;
             font-weight: 500;
         }
 
         .status-idle {
-            background: #e8e8e8;
-            color: #666;
+            background: #F1F5F9;
+            color: #64748B;
         }
 
         .status-running {
-            background: #fff3cd;
-            color: #856404;
+            background: #FEF3C7;
+            color: #92400E;
         }
 
         .status-completed {
-            background: #d4edda;
-            color: #155724;
+            background: #D1FAE5;
+            color: #065F46;
         }
 
         .status-error {
-            background: #f8d7da;
-            color: #721c24;
+            background: #FEE2E2;
+            color: #991B1B;
         }
 
         .status-dot {
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
         }
 
-        .status-idle .status-dot { background: #999; }
-        .status-running .status-dot { background: #ffc107; animation: pulse 1s infinite; }
-        .status-completed .status-dot { background: #28a745; }
-        .status-error .status-dot { background: #dc3545; }
+        .status-idle .status-dot { background: #94A3B8; }
+        .status-running .status-dot { background: #F59E0B; animation: pulse 1s infinite; }
+        .status-completed .status-dot { background: #10B981; }
+        .status-error .status-dot { background: #EF4444; }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
+            50% { opacity: 0.4; }
         }
 
+        /* ── Footer ── */
         .footer {
             text-align: center;
             padding: 20px;
-            color: white;
-            opacity: 0.8;
+            color: #94A3B8;
             font-size: 13px;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .actions {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="nav-header">
+        <h1>Offre Bexio acceptée</h1>
+        <span class="brand">Êta Consult Sàrl</span>
+    </div>
+
     <div class="container">
         <div class="card">
-            <div class="header">
-                <h1>Offre Bexio acceptée</h1>
-                <p>Êta Consult Sàrl</p>
-            </div>
-
             <div class="content">
                 <!-- Section saisie -->
                 <div class="input-section">
